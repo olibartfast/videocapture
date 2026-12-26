@@ -7,6 +7,13 @@
 
 `VideoCapture` is a C++ library for video capturing, supporting multiple backends: OpenCV (default), GStreamer, and FFmpeg.
 
+> **Always use a tagged release.** Do not depend on or build from branch tips
+> (`main`, `master`, `develop`, or feature branches); check out a release tag
+> from the [releases](https://github.com/olibartfast/videocapture/releases) page
+> or pin that tag in `FetchContent` or `versions.env`. Branch tips are
+> development snapshots and are not guaranteed to be compatible across
+> repositories.
+
 ## Features
 
 - Capture video from different sources using OpenCV (default backend)
@@ -65,6 +72,7 @@ You can use the provided setup scripts to install dependencies:
     ```bash
     git clone https://github.com/olibartfast/VideoCapture.git
     cd VideoCapture
+    git checkout "$(git describe --tags --abbrev=0)"  # always use a tagged release
     ```
 
 2. Configure and build the project with CMake:
@@ -281,7 +289,7 @@ include(FetchContent)
 FetchContent_Declare(
   VideoCapture
   GIT_REPOSITORY https://github.com/olibartfast/VideoCapture.git
-  GIT_TAG        main  # or the specific tag/branch you want to use
+  GIT_TAG        v0.6.1  # always pin a release tag, never a branch
 )
 FetchContent_MakeAvailable(VideoCapture)
 
