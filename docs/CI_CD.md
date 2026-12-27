@@ -44,6 +44,10 @@ This document describes the continuous integration and continuous deployment (CI
 - macOS dependency installation is capped at 15 minutes and CI jobs at 25 minutes.
   A slow or unexpected source build fails within that bound instead of running
   for hours.
+- The cross-platform job is marked `continue-on-error` because GitHub-hosted
+  macOS arm64 runners can hit capacity limits and cancel jobs before any step
+  runs. The job result remains visible, but runner acquisition failures do not
+  fail otherwise-green CI runs.
 
 ### 2. Release Workflow (`.github/workflows/release.yml`)
 

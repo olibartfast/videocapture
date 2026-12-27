@@ -211,6 +211,9 @@ jobs:
   cross-platform:
     name: Cross-Platform Build (${{ matrix.os }})
     timeout-minutes: 25
+    # GitHub-hosted macOS arm64 capacity shortages can cancel these jobs before
+    # any step runs. Keep the result visible without blocking otherwise-green CI.
+    continue-on-error: true
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
